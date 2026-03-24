@@ -6,6 +6,7 @@ from langgraph.graph import StateGraph, MessagesState,START
 from langgraph.prebuilt import ToolNode, tools_condition
 from agents.booking_agent import create_booking_node
 from tools.mcp_tools import get_mcp_client,get_calendar_tools
+from config.memory import checkpointer,store
 
 async def build_booking_graph():
     client = get_mcp_client()
@@ -25,6 +26,6 @@ async def build_booking_graph():
     builder.add_conditional_edges("book_calendar",tools_condition)
     builder.add_edge("tools","book_calendar")
 
-    booking_graph = builder.compile()
+    booking_graph = builder.compile(checkpointer=checkpointer, store=store)
 
     return booking_graph, client
