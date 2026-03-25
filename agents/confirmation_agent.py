@@ -1,7 +1,7 @@
 """
 Confirmation Agent for MAS Clinic: Node Function for sending confirmation mail using Gmail.
 """
-from langgraph.graph import MessagesState
+from agents.state import AgentState
 from config.models import llm
 
 
@@ -28,7 +28,7 @@ def create_confirmation_node(gmail_tool):
     Create a confirmation node that uses the Gmail tool to send confirmation emails."""
 
     llm_with_tools = llm.bind_tools(gmail_tool)
-    def confirmation_node(state: MessagesState):
+    def confirmation_node(state: AgentState):
         message = [{"role": "system", "content": SYSTEM_PROMPT},]+state["messages"]
         response = llm_with_tools.invoke(message)
         return {"messages": [response]}
